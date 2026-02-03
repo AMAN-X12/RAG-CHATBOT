@@ -1,0 +1,7 @@
+# Python environment
+
+models/
+huggingface_cache/
+embeddings/
+GraphingData.py
+venv/
