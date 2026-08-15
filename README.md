@@ -2,9 +2,9 @@
 
 A Retrieval-Augmented Generation (RAG) chatbot built around a beauty-store knowledge base. The project explores how semantic embeddings, vector search, and language models can be combined to retrieve relevant business information and generate natural-language responses.
 
-The project was built to understand the core components behind modern RAG systems, starting from raw business data and progressing through embedding generation, vector indexing, semantic retrieval, and answer generation.
+The project was built to understand the core components behind modern RAG systems, starting from raw business data and progressing through embedding generation, vector indexing, semantic retrieval, and answer generation. Therefore, this particular project is made by following two different approaches discussed below. 
 
----
+\---
 
 ## Overview
 
@@ -40,19 +40,21 @@ Beauty Store Knowledge Base
 
 This architecture is commonly known as **Retrieval-Augmented Generation (RAG)**.
 
----
+\---
 
 ## Approaches Explored
 
+Used two different approaches.
+
 Two retrieval approaches were implemented while building the project.
 
-### 1. Sentence Transformers + FAISS
+### 1\. Sentence Transformers + FAISS
 
 The first approach uses:
 
-- `all-MiniLM-L6-v2`
-- Sentence Transformers
-- FAISS
+* `all-MiniLM-L6-v2`
+* Sentence Transformers
+* FAISS
 
 The knowledge-base paragraphs are converted into **384-dimensional embeddings**.
 
@@ -74,9 +76,9 @@ User Question
 
 This approach provides a relatively simple way to perform semantic retrieval.
 
----
+\---
 
-### 2. Dense Passage Retrieval (DPR) + FAISS
+### 2\. Dense Passage Retrieval (DPR) + FAISS
 
 The second approach uses **Dense Passage Retrieval (DPR)**.
 
@@ -103,7 +105,7 @@ The DPR implementation produces **768-dimensional embeddings** and retrieves the
 
 The retrieved passages can then be provided to a language model for answer generation.
 
----
+\---
 
 ## Which Approach Is Used?
 
@@ -128,7 +130,7 @@ Specialized question-passage retrieval
 
 Keeping both implementations also makes it possible to compare the approaches rather than treating RAG as a single fixed technique.
 
----
+\---
 
 ## RAG Pipeline
 
@@ -182,7 +184,7 @@ Combining these two stages gives:
             ANSWER
 ```
 
----
+\---
 
 ## Knowledge Base
 
@@ -194,13 +196,13 @@ beautyData.txt
 
 It contains sample information for a beauty-store chatbot, such as:
 
-- Product information
-- Product usage
-- Skincare information
-- Shipping
-- Returns
-- Store policies
-- Frequently asked questions
+* Product information
+* Product usage
+* Skincare information
+* Shipping
+* Returns
+* Store policies
+* Frequently asked questions
 
 Each paragraph is treated as an individual piece of information that can be embedded and retrieved.
 
@@ -221,7 +223,7 @@ Can I send a product back?
 
 can still retrieve the relevant return-policy paragraph because the system compares the semantic representations of the texts rather than relying only on exact keyword matching.
 
----
+\---
 
 ## Embeddings
 
@@ -261,7 +263,7 @@ DPR Context Encoder
 
 These vectors are what FAISS searches.
 
----
+\---
 
 ## FAISS Vector Search
 
@@ -287,7 +289,7 @@ The retrieved vector indexes correspond to the original paragraphs in `beautyDat
 
 This allows the system to return the actual human-readable information instead of just returning numerical vectors.
 
----
+\---
 
 ## GPT-2 Generation
 
@@ -309,19 +311,19 @@ The important distinction is that **DPR is responsible for retrieval**, while **
 
 This demonstrates the separation between the retrieval and generation components of a RAG system.
 
----
+\---
 
 ## Technologies
 
-- **Python** — Main programming language
-- **Sentence Transformers** — Semantic text embeddings
-- **DPR** — Dense passage retrieval
-- **FAISS** — Vector similarity search
-- **PyTorch** — Deep-learning framework used by the transformer models
-- **Hugging Face Transformers** — Pretrained transformer models
-- **NumPy** — Numerical array processing
+* **Python** — Main programming language
+* **Sentence Transformers** — Semantic text embeddings
+* **DPR** — Dense passage retrieval
+* **FAISS** — Vector similarity search
+* **PyTorch** — Deep-learning framework used by the transformer models
+* **Hugging Face Transformers** — Pretrained transformer models
+* **NumPy** — Numerical array processing
 
----
+\---
 
 ## Project Structure
 
@@ -359,7 +361,7 @@ Implements retrieval using DPR and FAISS and demonstrates connecting the retriev
 
 Contains generated FAISS indexes used for vector retrieval.
 
----
+\---
 
 ## Running the Project
 
@@ -384,7 +386,7 @@ python -m venv venv
 Activate it on Windows:
 
 ```bash
-venv\Scripts\activate
+venv\\Scripts\\activate
 ```
 
 Install dependencies:
@@ -409,7 +411,7 @@ python ragWithDPRModels.py
 
 The programs will load the knowledge base, generate/load the required embeddings and indexes, and allow a question to be entered for retrieval.
 
----
+\---
 
 ## Example
 
@@ -433,43 +435,26 @@ Relevant Beauty Store Information
 
 The retrieved information can then be used by the generation component to formulate a response.
 
----
+\---
 
 ## What This Project Demonstrates
 
 This project focuses on understanding the individual components that make up a RAG system:
 
-- How text is converted into embeddings
-- How semantic similarity differs from keyword matching
-- How vector indexes are created with FAISS
-- How user questions are converted into searchable vectors
-- How relevant documents are retrieved
-- How DPR differs from general-purpose sentence embeddings
-- How retrieved context can be passed to a language model
-- How retrieval and generation work together in a RAG pipeline
+* How text is converted into embeddings
+* How semantic similarity differs from keyword matching
+* How vector indexes are created with FAISS
+* How user questions are converted into searchable vectors
+* How relevant documents are retrieved
+* How DPR differs from general-purpose sentence embeddings
+* How retrieved context can be passed to a language model
+* How retrieval and generation work together in a RAG pipeline
 
----
-
-## Future Improvements
-
-The current implementation focuses on understanding the core RAG pipeline.
-
-Possible improvements include:
-
-- Improving document chunking
-- Experimenting with different embedding models
-- Comparing retrieval accuracy between Sentence Transformers and DPR
-- Retrieving multiple relevant contexts
-- Improving the generation model
-- Adding conversation history
-- Adding a web interface
-- Exposing the RAG pipeline through an API
-- Adding retrieval and answer-quality evaluation
-
----
+\---
 
 ## Project Goal
 
 The main goal of this project is to build a practical understanding of **Retrieval-Augmented Generation**, from the original knowledge base all the way to retrieving relevant information and generating an answer.
 
 Rather than treating RAG as a black box, the project explores its individual components and compares different retrieval approaches.
+
